@@ -1,8 +1,9 @@
 import './App.css'
 import { useEffect, useRef, useState } from 'react'
-import headshot from './Artifacts/headshot.jpg'
+import headshot from './Artifacts/Headshot.jpg'
 import resumePdf from './Artifacts/JoelDewbreResume.pdf'
 import siteLogo from './Artifacts/Lighthouse_Logo.png'
+import myValueNestLogo from './Artifacts/MyValueNest_Logo.png'
 
 function IconUser({ className }) {
   return (
@@ -54,6 +55,157 @@ function IconDownload({ className }) {
       <path d="m7 11 5 5 5-5" />
       <path d="M5 21h14" />
     </svg>
+  )
+}
+
+const SKILL_GROUPS = [
+  { label: 'Programming', items: ['C#.NET', 'VB.NET', 'TypeScript', 'JavaScript', 'HTML', 'CSS'] },
+  { label: 'Backend', items: ['SQL Server', 'Stored Procedures', 'T-SQL', 'SSIS', 'Entity Framework', 'LINQ', 'Dapper', 'nHibernate'] },
+  { label: 'Middle Layer', items: ['.NET', 'ASP.NET', 'MVC', '.NET Web API', 'NServiceBus', 'OAuth 2.0', 'JWT', 'RabbitMQ'] },
+  { label: 'Front End', items: ['JavaScript', 'jQuery', 'TypeScript', 'Vue.js', 'React', 'Astro', 'Vite', 'Netlify', 'Knockout.js', 'Ajax', 'JSON', 'XML', 'Bootstrap', 'HTML/CSS'] },
+  { label: 'Cloud', items: ['Azure'] },
+  { label: 'OS', items: ['Windows Server', 'Unix', 'Linux Ubuntu'] },
+  { label: 'Development Environments', items: ['Visual Studio', 'Visual Studio Code'] },
+  { label: 'Integrations', items: ['QuickBooks Online', 'QuickBooks Desktop', 'Salesforce'] },
+  { label: 'CI/CD', items: ['TFS', 'TeamCity', 'Octopus Deploy', 'npm', 'Git', 'GitHub', 'Bitbucket', 'SVN'] },
+  { label: 'Architecture', items: ['Domain Driven Design', 'Service Oriented Architecture', 'Object Oriented Programming', 'SOLID', 'Distributed Messaging', 'Microservices', 'Web APIs', 'RESTful', 'MVC', 'MVVM', 'Webform', 'MEF', 'client/server'] },
+  { label: 'AI', items: ['ChatGPT', 'Claude Code', 'VS & VS Code CoPilot'] },
+]
+
+const JOBS = [
+  {
+    company: 'MyValueNest',
+    title: 'Founder, Full Stack Developer',
+    location: 'Seminole, TX',
+    dates: 'June 2026 – Current',
+    bullets: [
+      'Designed, built and launched MyValueNest.com, a multi-tenant SaaS web application for inventorying household and business items for insurance and appraisal purposes.',
+      'Built self-service sign-up that automatically provisions a new tenant and its first Inventory user.',
+      'Developed the front end with Astro as an installable Progressive Web App (PWA), so inventory can be taken on any device, including phones on site.',
+      'Built a secured backend API with username and password authentication.',
+      'Deployed and hosted on Netlify, with security headers and SEO configured.',
+      'Leveraged Claude AI in research, design and development.',
+    ],
+  },
+  {
+    company: 'JoelD Consulting',
+    title: 'Consultant',
+    location: 'Seminole, TX',
+    dates: 'June 2026 – Current',
+    bullets: [
+      'Client: TowTrax. Application and architecture review for investment. Provided recommendations and various reports for long-term technical strategies.',
+      'Client: Bloinka. Consulting on architecture and application development. Also consulted on and used Claude AI.',
+      'Client: PracticalHCR. Worked with client to design and develop an e-commerce marketing website. Leveraged Claude AI in research and development.',
+      'Client: Antler Properties. Designed and developed an Azure inventory tracking application for insurance and appraisal purposes. Leveraged Claude AI in research and development.',
+    ],
+  },
+  {
+    company: 'Seminole, TX ISD',
+    title: 'Substitute',
+    location: 'Seminole, TX',
+    dates: 'September 2026 – Current',
+    bullets: ['Elementary through High School substitute teaching.'],
+  },
+  {
+    company: 'Service Autopilot',
+    title: 'Application Architect, Team Lead',
+    location: 'Richardson, TX',
+    dates: 'September 2015 – July 2024',
+    bullets: [
+      'Created the first few microservices using distributed messages to prototype the solution, demonstrating a significant speed improvement for the overall SaaS product. Went from daily production issues at 3k businesses to doubling the client base without any performance issues.',
+      'Worked with the CIO/Business co-owner to redesign the monolithic system to be more Scalable, Extensible, and Maintainable without interrupting ongoing development.',
+      'Implemented Domain Driven Design (DDD) using RabbitMQ messaging, Web APIs and microservices to enhance the system. This change removed production bottlenecks and improved performance.',
+      'Started as a Team Lead Software Engineer using C# ASP.NET and led a team of five, coordinating with the Product team and Stakeholders, designing and building software solutions in a timely and efficient manner for a SaaS CRM product.',
+      'Responsible for providing technical direction to my team, assignments, supervising tasks, and mentoring team members while also developing.',
+      'Redesigned white labeled client portal using Vue.js. This web app is used by our clients to service their customers for service requests, payments, etc.',
+      'Architected and implemented a two-way QuickBooks (both Desktop and Online) integration for the SaaS CRM platform, automating and synchronizing between CRM and accounting workflows.',
+      'Designed and developed integration from the SaaS product to Salesforce.',
+      'Built out CI/CD solution using TeamCity and Octopus Deploy.',
+      'Implemented code unit tests and promoted ideas to the team to create more confidence in modifications to existing code.',
+    ],
+  },
+  {
+    company: 'ISN',
+    title: 'Development Support Team',
+    location: 'Dallas, TX',
+    dates: 'May 2015 – August 2015',
+    bullets: [
+      'SaaS safety management software for high risk, high skill demanding projects.',
+      'Worked on the Dev Support team to handle incoming support tickets and resolve production issues using SQL and VB.NET.',
+    ],
+  },
+  {
+    company: 'Driven Solutions',
+    title: 'Team Lead',
+    location: 'Addison, TX',
+    dates: 'June 2012 – April 2015',
+    bullets: [
+      'Managed the relationship between the business and the development team, analyzing business problems then architecting, developing, and implementing solutions.',
+      'Responsible for developing code and providing technical direction to my team, handing out assignments using Agile, supervising tasks, and mentoring team members.',
+      "Built an MVC3 website using SOLID, IoC, ASP.NET, C# and Telerik's KendoUI for tow truck companies to complete their own invoices.",
+    ],
+  },
+  {
+    company: 'Acubits',
+    title: 'Managing Consultant',
+    location: 'McKinney, TX',
+    dates: 'March 2009 – June 2012',
+    bullets: ['Developed custom solutions for clients using ASP.NET, JavaScript, jQuery and C# to build web solutions.'],
+  },
+  {
+    company: 'Zimbra',
+    title: 'Senior Software Engineer',
+    location: 'Richardson, TX',
+    dates: 'April 2004 – February 2009',
+    compact: true,
+    bullets: ['(Formerly Telligent) Built custom web sites for clients using the social media platform built by Telligent/Zimbra.'],
+  },
+  {
+    company: 'Born Information Services',
+    title: 'Consultant',
+    location: 'Farmers Branch, TX',
+    dates: 'March 1998 – April 2004',
+    compact: true,
+    bullets: ['Consultant on Microsoft tools and technologies.'],
+  },
+  {
+    company: 'Pagenet',
+    title: 'Software Engineer',
+    location: 'Plano, TX',
+    dates: 'February 1993 – March 1998',
+    compact: true,
+    bullets: ['Software engineer on Unix systems using Microfocus COBOL.'],
+  },
+]
+
+function JobList() {
+  return JOBS.map((job) => (
+    <div className={`job ${job.compact ? 'job-compact' : ''}`} key={job.company}>
+      <div className="job-header">
+        <h3>{job.company} <span className="job-dates">{job.dates}</span></h3>
+        <p className="job-location">{job.location}</p>
+        <p className="job-title">{job.title}</p>
+      </div>
+      <ul>
+        {job.bullets.map((b) => <li key={b}>{b}</li>)}
+      </ul>
+    </div>
+  ))
+}
+
+function EducationBlocks() {
+  return (
+    <>
+      <div className="training-block">
+        <h3>Certifications</h3>
+        <p>Microsoft Certified Application Developer (expired)</p>
+      </div>
+      <div className="training-block">
+        <h3>Education</h3>
+        <p style={{ marginBottom: '12px' }}>Odessa College 1987-1990<br />Basics</p>
+        <p>Graduate, Texas Tech University 1990-1992<br />Management Information Systems</p>
+      </div>
+    </>
   )
 }
 
@@ -163,7 +315,7 @@ function App() {
 
       <div className="site-banner">
         <h1>Justin Joel Dewbre</h1>
-        <p className="resume-subtitle">Team Lead Software Engineer - Full Stack</p>
+        <p className="resume-subtitle">Application Architect | Senior Full Stack .NET Engineer</p>
         <div className="banner-contact-line">
           <span className="banner-contact-item">
             <IconPhone className="contact-icon" />
@@ -191,8 +343,12 @@ function App() {
           <div className="resume-html">
             <header className="resume-header">
               <h1>Joel Dewbre</h1>
+              <p className="resume-headline">Application Architect | Senior Full Stack .NET Engineer</p>
               <p className="contact-line">
-                Joeld27@gmail.com &nbsp;|&nbsp; (214) 354-2747 &nbsp;|&nbsp; 1301 Hobbs Highway, Seminole, Texas, 79360
+                joeld27@gmail.com &nbsp;|&nbsp; (214) 354-2747 &nbsp;|&nbsp; Seminole, TX &nbsp;|&nbsp;{' '}
+                <a href="https://www.linkedin.com/in/justin-dewbre-41a535/" target="_blank" rel="noopener noreferrer">linkedin.com/in/justin-dewbre-41a535</a>
+                {' '}&nbsp;|&nbsp;{' '}
+                <a href="https://joeldewbretexas.github.io/ResumeSite/">joeldewbretexas.github.io/ResumeSite</a>
               </p>
             </header>
 
@@ -213,149 +369,21 @@ function App() {
             <section className="resume-section">
               <h2>Technical Skills</h2>
               <ul className="skills-list">
-                <li><strong>Programming:</strong> C#.NET, VB.NET, TypeScript, JavaScript, HTML, CSS</li>
-                <li><strong>Backend:</strong> SQL Server, Stored Procedures, T-SQL, SSIS, Entity Framework, LINQ, Dapper, JQuery, nHibernate</li>
-                <li><strong>Middle Layer:</strong> .NET, ASP.NET, MVC, .NET Web API, NServiceBus, oAuth2, JWT, RabbitMQ</li>
-                <li><strong>Front End:</strong> JavaScript, Typescript, Vue.js (spa like React & Angular), Knockout.js, Ajax, JSON, XML, Bootstrap, HTML/CSS</li>
-                <li><strong>Cloud:</strong> Azure</li>
-                <li><strong>OS:</strong> Windows Server 2000/2012, Unix, Linux Ubuntu</li>
-                <li><strong>Development Environments:</strong> Visual Studio, Visual Studio Code</li>
-                <li><strong>Integrations:</strong> QuickBooks Online & Desktop, Salesforce</li>
-                <li><strong>CI/CD:</strong> TFS, TeamCity, Octopus Deploy, npm, Git, GitHub, Bitbucket, SVN</li>
-                <li><strong>Architecture:</strong> Domain Driven Design, Service Oriented Architecture, Object Oriented Programming, SOLID, Distributed Messaging, Microservices, Web APIs, RESTful, MVC, MVVM, Webform, MEF, client/server</li>
-                <li><strong>AI:</strong> ChatGPT, Claude Code, VS &amp; VS Code CoPilot</li>
+                {SKILL_GROUPS.map((group) => (
+                  <li key={group.label}><strong>{group.label}:</strong> {group.items.join(', ')}</li>
+                ))}
               </ul>
             </section>
 
             <section className="resume-section">
               <h2>Professional Experience</h2>
 
-              <div className="job">
-                <div className="job-header">
-                  <h3>Seminole, TX ISD <span className="job-dates">September 2026 – Current</span></h3>
-                  <p className="job-location">Seminole, TX</p>
-                  <p className="job-title">Substitute Teacher</p>
-                </div>
-                <ul>
-                  <li>Elementary through High School substitute teaching.</li>
-                </ul>
-              </div>
-
-              <div className="job">
-                <div className="job-header">
-                  <h3>JoelD Consulting <span className="job-dates">June 2026 – Current</span></h3>
-                  <p className="job-location">Seminole, TX</p>
-                  <p className="job-title">Consultant</p>
-                </div>
-                <ul>
-                  <li>Client: TowTrax. Application and architecture review for investment. Provided recommendations and various reports for long-term technical strategies.</li>
-                  <li>Client: Bloinka. Consulting on architecture and application development. Also consulted on and used Claude AI.</li>
-                  <li>Client: PracticalHCR. Worked with client to design and develop an e-commerce marketing website. Leveraged Claude AI in research and development.</li>
-                  <li>Client: Antler Properties. Designed and developed an Azure inventory tracking application for insurance and appraisal purposes. Leveraged Claude AI in research and development.</li>
-                </ul>
-              </div>
-
-              <div className="job">
-                <div className="job-header">
-                  <h3>Service Autopilot <span className="job-dates">September 2015 – July 2024</span></h3>
-                  <p className="job-location">Richardson, TX</p>
-                  <p className="job-title">Application Architect, Team Lead</p>
-                </div>
-                <ul>
-                  <li>Started as a Team Lead Software Engineer using C# ASP.NET and led a team of five, coordinating with the Product team and Stakeholders, designing and building software solutions in a timely and efficient manner for a SaaS CRM product.</li>
-                  <li>Responsible for providing technical direction to my team, assignments, supervising tasks, and mentoring team members while also developing.</li>
-                  <li>Redesigned white labeled client portal using Vue.js. This web app is used by our clients to service their customers for service requests, payments, etc.</li>
-                  <li>Architected and implemented a two-way QuickBooks (both Desktop and Online) integration for the SaaS CRM platform, automating and synchronizing between CRM and accounting workflows.</li>
-                  <li>Designed and developed integration from the SaaS product to Salesforce.</li>
-                  <li>Built out CI/CD solution using TeamCity and Octopus Deploy.</li>
-                  <li>Worked with the CIO/Business co-owner to redesign the monolithic system to be more Scalable, Extensible, and Maintainable without interrupting ongoing development.</li>
-                  <li>Implemented Domain Driven Design (DDD) using RabbitMQ messaging, Web APIs and microservices to enhance the system. This change removed production bottlenecks and improved performance.</li>
-                  <li>Created the first few microservices using distributed messages to prototype the solution, demonstrating a significant speed improvement for the overall SaaS product. Went from daily production issues at 3k businesses to doubling the client base without any performance issues.</li>
-                  <li>Implemented code unit tests and promoted ideas to the team to create more confidence in modifications to existing code.</li>
-                </ul>
-              </div>
-
-              <div className="job">
-                <div className="job-header">
-                  <h3>ISN <span className="job-dates">May 2015 – August 2015</span></h3>
-                  <p className="job-location">Dallas, TX</p>
-                  <p className="job-title">Dev Support Team</p>
-                </div>
-                <ul>
-                  <li>SaaS safety management software for high risk, high skill demanding projects.</li>
-                  <li>Worked on the Dev Support team to handle incoming support tickets and resolve production issues using SQL and VB.NET.</li>
-                </ul>
-              </div>
-
-              <div className="job">
-                <div className="job-header">
-                  <h3>Driven Solutions <span className="job-dates">June 2012 – April 2015</span></h3>
-                  <p className="job-location">Addison, TX</p>
-                  <p className="job-title">Team Lead Dev</p>
-                </div>
-                <ul>
-                  <li>Managed the relationship between the business and the development team, analyzing business problems then architecting, developing, and implementing solutions.</li>
-                  <li>Responsible for providing technical direction to my team, handing out assignments using Agile, supervising tasks, and mentoring team members.</li>
-                  <li>Built an MVC3 website using SOLID, IoC, ASP.NET, C# and Telerik's KendoUI for tow truck companies to complete their own invoices.</li>
-                </ul>
-              </div>
-
-              <div className="job">
-                <div className="job-header">
-                  <h3>Acubits <span className="job-dates">March 2009 – June 2012</span></h3>
-                  <p className="job-location">McKinney, TX</p>
-                  <p className="job-title">IT Services – Managing Consultant</p>
-                </div>
-                <ul>
-                  <li>Developed custom solutions for clients using ASP.NET, JavaScript, jQuery and C# to build web solutions.</li>
-                </ul>
-              </div>
-
-              <div className="job job-compact">
-                <div className="job-header">
-                  <h3>Zimbra (formerly Telligent) <span className="job-dates">April 2004 – February 2009</span></h3>
-                  <p className="job-location">Richardson, TX</p>
-                  <p className="job-title">IT Services – Senior Software Engineer</p>
-                </div>
-                <ul>
-                  <li>Built custom web sites for clients using the social media platform built by Telligent/Zimbra.</li>
-                </ul>
-              </div>
-
-              <div className="job job-compact">
-                <div className="job-header">
-                  <h3>Born Information Services <span className="job-dates">March 1998 – April 2004</span></h3>
-                  <p className="job-location">Farmers Branch, TX</p>
-                  <p className="job-title">IT Services – Consultant</p>
-                </div>
-                <ul>
-                  <li>Consultant on Microsoft tools and technologies.</li>
-                </ul>
-              </div>
-
-              <div className="job job-compact">
-                <div className="job-header">
-                  <h3>Pagenet <span className="job-dates">February 1993 – March 1998</span></h3>
-                  <p className="job-location">Plano, TX</p>
-                  <p className="job-title">Software Engineer</p>
-                </div>
-                <ul>
-                  <li>Software engineer on Unix systems using Microfocus COBOL.</li>
-                </ul>
-              </div>
+              <JobList />
             </section>
 
             <section className="resume-section">
-              <h2>Training</h2>
-              <div className="training-block">
-                <h3>Certifications</h3>
-                <p>Microsoft Certified Application Developer (expired)</p>
-              </div>
-              <div className="training-block">
-                <h3>College</h3>
-                <p style={{ marginBottom: '12px' }}>Odessa College 1987-1990<br />Basics</p>
-                <p>Graduate, Texas Tech University 1990-1992<br />Management Information Systems</p>
-              </div>
+              <h2>Education &amp; Certifications</h2>
+              <EducationBlocks />
             </section>
           </div>
         </div>
@@ -411,19 +439,7 @@ function App() {
 
               <section id="skills" className="doc-section">
                 <h2>Skills</h2>
-                {[
-                  { label: 'Programming', items: ['C#.NET', 'VB.NET', 'TypeScript', 'JavaScript', 'HTML', 'CSS'] },
-                  { label: 'Backend', items: ['SQL Server', 'Stored Procedures', 'T-SQL', 'SSIS', 'Entity Framework', 'LINQ', 'Dapper', 'JQuery', 'nHibernate'] },
-                  { label: 'Middle Layer', items: ['.NET', 'ASP.NET', 'MVC', '.NET Web API', 'NServiceBus', 'oAuth2', 'JWT', 'RabbitMQ'] },
-                  { label: 'Front End', items: ['JavaScript', 'Typescript', 'Vue.js', 'Knockout.js', 'Ajax', 'JSON', 'XML', 'Bootstrap', 'HTML/CSS'] },
-                  { label: 'Cloud', items: ['Azure'] },
-                  { label: 'OS', items: ['Windows Server 2000/2012', 'Unix', 'Linux Ubuntu'] },
-                  { label: 'Development Environments', items: ['Visual Studio', 'Visual Studio Code'] },
-                  { label: 'Integrations', items: ['QuickBooks Online', 'QuickBooks Desktop', 'Salesforce'] },
-                  { label: 'CI/CD', items: ['TFS', 'TeamCity', 'Octopus Deploy', 'npm', 'Git', 'GitHub', 'Bitbucket', 'SVN'] },
-                  { label: 'Architecture', items: ['Domain Driven Design', 'Service Oriented Architecture', 'Object Oriented Programming', 'SOLID', 'Distributed Messaging', 'Microservices', 'Web APIs', 'RESTful', 'MVC', 'MVVM', 'Webform', 'MEF', 'client/server'] },
-                  { label: 'AI', items: ['ChatGPT', 'Claude Code', 'VS & VS Code CoPilot'] },
-                ].map((group) => (
+                {SKILL_GROUPS.map((group) => (
                   <div className="skill-category" key={group.label}>
                     <span className="skill-category-label">{group.label}</span>
                     <div className="skill-pills">
@@ -438,129 +454,12 @@ function App() {
               <section id="work-summary" className="doc-section">
                 <h2>Work Summary</h2>
 
-                <div className="job">
-                  <div className="job-header">
-                    <h3>Seminole, TX ISD <span className="job-dates">September 2026 – Current</span></h3>
-                    <p className="job-location">Seminole, TX</p>
-                    <p className="job-title">Substitute Teacher</p>
-                  </div>
-                  <ul>
-                    <li>Elementary through High School substitute teaching.</li>
-                  </ul>
-                </div>
-
-                <div className="job">
-                  <div className="job-header">
-                    <h3>JoelD Consulting <span className="job-dates">June 2026 – Current</span></h3>
-                    <p className="job-location">Seminole, TX</p>
-                    <p className="job-title">Consultant</p>
-                  </div>
-                  <ul>
-                    <li>Client: TowTrax. Application and architecture review for investment. Provided recommendations and various reports for long-term technical strategies.</li>
-                    <li>Client: Bloinka. Consulting on architecture and application development. Also consulted on and used Claude AI.</li>
-                    <li>Client: PracticalHCR. Worked with client to design and develop an e-commerce marketing website. Leveraged Claude AI in research and development.</li>
-                    <li>Client: Antler Properties. Designed and developed an Azure inventory tracking application for insurance and appraisal purposes. Leveraged Claude AI in research and development.</li>
-                  </ul>
-                </div>
-
-                <div className="job">
-                  <div className="job-header">
-                    <h3>Service Autopilot <span className="job-dates">September 2015 – July 2024</span></h3>
-                    <p className="job-location">Richardson, TX</p>
-                    <p className="job-title">Application Architect, Team Lead</p>
-                  </div>
-                  <ul>
-                    <li>Started as a Team Lead Software Engineer using C# ASP.NET and led a team of five, coordinating with the Product team and Stakeholders, designing and building software solutions in a timely and efficient manner for a SaaS CRM product.</li>
-                    <li>Responsible for providing technical direction to my team, assignments, supervising tasks, and mentoring team members while also developing.</li>
-                    <li>Redesigned white labeled client portal using Vue.js. This web app is used by our clients to service their customers for service requests, payments, etc.</li>
-                    <li>Architected and implemented a two-way QuickBooks (both Desktop and Online) integration for the SaaS CRM platform, automating and synchronizing between CRM and accounting workflows.</li>
-                    <li>Designed and developed integration from the SaaS product to Salesforce.</li>
-                    <li>Built out CI/CD solution using TeamCity and Octopus Deploy.</li>
-                    <li>Worked with the CIO/Business co-owner to redesign the monolithic system to be more Scalable, Extensible, and Maintainable without interrupting ongoing development.</li>
-                    <li>Implemented Domain Driven Design (DDD) using RabbitMQ messaging, Web APIs and microservices to enhance the system. This change removed production bottlenecks and improved performance.</li>
-                    <li>Created the first few microservices using distributed messages to prototype the solution, demonstrating a significant speed improvement for the overall SaaS product. Went from daily production issues at 3k businesses to doubling the client base without any performance issues.</li>
-                    <li>Implemented code unit tests and promoted ideas to the team to create more confidence in modifications to existing code.</li>
-                  </ul>
-                </div>
-
-                <div className="job">
-                  <div className="job-header">
-                    <h3>ISN <span className="job-dates">May 2015 – August 2015</span></h3>
-                    <p className="job-location">Dallas, TX</p>
-                    <p className="job-title">Dev Support Team</p>
-                  </div>
-                  <ul>
-                    <li>SaaS safety management software for high risk, high skill demanding projects.</li>
-                    <li>Worked on the Dev Support team to handle incoming support tickets and resolve production issues using SQL and VB.NET.</li>
-                  </ul>
-                </div>
-
-                <div className="job">
-                  <div className="job-header">
-                    <h3>Driven Solutions <span className="job-dates">June 2012 – April 2015</span></h3>
-                    <p className="job-location">Addison, TX</p>
-                    <p className="job-title">Team Lead Dev</p>
-                  </div>
-                  <ul>
-                    <li>Managed the relationship between the business and the development team, analyzing business problems then architecting, developing, and implementing solutions.</li>
-                    <li>Responsible for providing technical direction to my team, handing out assignments using Agile, supervising tasks, and mentoring team members.</li>
-                    <li>Built an MVC3 website using SOLID, IoC, ASP.NET, C# and Telerik's KendoUI for tow truck companies to complete their own invoices.</li>
-                  </ul>
-                </div>
-
-                <div className="job">
-                  <div className="job-header">
-                    <h3>Acubits <span className="job-dates">March 2009 – June 2012</span></h3>
-                    <p className="job-location">McKinney, TX</p>
-                    <p className="job-title">IT Services – Managing Consultant</p>
-                  </div>
-                  <ul>
-                    <li>Developed custom solutions for clients using ASP.NET, JavaScript, jQuery and C# to build web solutions.</li>
-                  </ul>
-                </div>
-
-                <div className="job job-compact">
-                  <div className="job-header">
-                    <h3>Zimbra (formerly Telligent) <span className="job-dates">April 2004 – February 2009</span></h3>
-                    <p className="job-location">Richardson, TX</p>
-                    <p className="job-title">IT Services – Senior Software Engineer</p>
-                  </div>
-                </div>
-
-                <div className="job job-compact">
-                  <div className="job-header">
-                    <h3>Born Information Services <span className="job-dates">March 1998 – April 2004</span></h3>
-                    <p className="job-location">Farmers Branch, TX</p>
-                    <p className="job-title">IT Services – Consultant</p>
-                  </div>
-                  <ul>
-                    <li>Consultant on Microsoft tools and technologies.</li>
-                  </ul>
-                </div>
-
-                <div className="job job-compact">
-                  <div className="job-header">
-                    <h3>Pagenet <span className="job-dates">February 1993 – March 1998</span></h3>
-                    <p className="job-location">Plano, TX</p>
-                    <p className="job-title">Software Engineer</p>
-                  </div>
-                  <ul>
-                    <li>Software engineer on Unix systems using Microfocus COBOL.</li>
-                  </ul>
-                </div>
+                <JobList />
               </section>
 
               <section id="education" className="doc-section">
-                <h2>Education</h2>
-                <div className="training-block">
-                  <h3>Certifications</h3>
-                  <p>Microsoft Certified Application Developer (expired)</p>
-                </div>
-                <div className="training-block">
-                  <h3>College</h3>
-                  <p style={{ marginBottom: '12px' }}>Odessa College 1987-1990<br />Basics</p>
-                  <p>Graduate, Texas Tech University 1990-1992<br />Management Information Systems</p>
-                </div>
+                <h2>Education &amp; Certifications</h2>
+                <EducationBlocks />
               </section>
             </div>
           </div>
@@ -581,7 +480,20 @@ function App() {
         <div className="projects-page">
           <div className="about-content">
             <h1>Projects</h1>
-            <p><em>Coming Soon!</em></p>
+            <div className="project-card">
+              <h2 className="project-logo">
+                <a href="https://myvaluenest.com" target="_blank" rel="noopener noreferrer">
+                  <img src={myValueNestLogo} alt="MyValueNest" width="220" height="41" />
+                </a>
+              </h2>
+              <p>
+                A multi-tenant SaaS web app for counting household and business inventory and listing
+                items for insurance and appraisal. Built with Astro as an installable Progressive Web App,
+                so inventory can be taken from any device, with self-service sign-up and a secured backend
+                API, hosted on Netlify.
+              </p>
+              <a className="project-link" href="https://myvaluenest.com" target="_blank" rel="noopener noreferrer">Visit myvaluenest.com</a>
+            </div>
           </div>
         </div>
       )}
